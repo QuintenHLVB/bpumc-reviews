@@ -34,7 +34,9 @@ button{font:inherit;cursor:pointer}
 .brand .church{font-family:Lora,Georgia,serif;font-size:1.05rem;font-weight:600;letter-spacing:.2px}
 .brand .sub{font-size:.85rem;color:#d9cfb5;letter-spacing:.6px;text-transform:uppercase}
 .topbar a.home{color:#fff;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;white-space:nowrap}
-main{max-width:920px;margin:0 auto;padding:24px 16px 120px}
+main{max-width:920px;margin:0 auto;padding:24px 16px 120px;overflow-wrap:anywhere;word-break:break-word}
+li,.sig,.step,.who{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.card,.cat,.panel,.panel>.body,.section{min-width:0;max-width:100%}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 18px}
 .muted{color:var(--muted)} .small{font-size:.9rem}
 .lead{font-size:1.05rem;color:var(--muted);margin:6px 0 0}
@@ -102,7 +104,7 @@ textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .scale{font-size:.88rem;color:var(--muted);margin:0 0 14px}
 .scale b{color:var(--ink)}
 .invalid{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
-.answer{white-space:pre-wrap;background:#fdfcf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;background:#fdfcf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .answer.empty{color:#999;font-style:italic}
 .ratingView{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .ratingView .dot{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center}
