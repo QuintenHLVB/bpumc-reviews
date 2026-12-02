@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BPUMC Year-End Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+ * SETTINGS: paste your Apps Script web app URL here (setup guide, step 3)
+ * ===================================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxF7uokBRQRc6XNXJh5ZarkIDGa7nVzAYgFGw_4flt-msJINVk19SnLnkhNXmoDHRjH/exec';
+</script>
+<style>
+:root{
+  --navy:#1f2a44; --navy-2:#2c3b5e; --gold:#b8892b; --gold-soft:#f3e7c9;
+  --cream:#faf6ec; --paper:#ffffff; --ink:#1f2a44; --muted:#5e6678; --line:#e3dccb;
+  --green:#2f7a4f; --green-soft:#e3f1e8; --red:#a33a2c; --red-soft:#f8e4e0; --blue-soft:#e6ecf7;
+  --radius:12px; --shadow:0 1px 2px rgba(31,42,68,.06),0 4px 16px rgba(31,42,68,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3,.serif{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.25;margin:0}
+h1{font-size:1.75rem} h2{font-size:1.3rem} h3{font-size:1.08rem}
+a{color:var(--navy-2)}
+button{font:inherit;cursor:pointer}
+.topbar{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.topbar .inner{max-width:920px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;flex-direction:column}
+.brand .church{font-family:Lora,Georgia,serif;font-size:1.05rem;font-weight:600;letter-spacing:.2px}
+.brand .sub{font-size:.85rem;color:#d9cfb5;letter-spacing:.6px;text-transform:uppercase}
+.topbar a.home{color:#fff;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;white-space:nowrap}
+main{max-width:920px;margin:0 auto;padding:24px 16px 120px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 18px}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.lead{font-size:1.05rem;color:var(--muted);margin:6px 0 0}
+.stack>*+*{margin-top:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;min-height:44px}
+.btn:hover{background:var(--navy-2)}
+.btn.secondary{background:#fff;color:var(--navy)}
+.btn.secondary:hover{background:var(--blue-soft)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.gold:hover{background:#a37828}
+.btn.small{padding:6px 12px;min-height:36px;font-size:.92rem}
+.btn.link{background:none;border:none;color:var(--navy-2);padding:6px 4px;min-height:0;text-decoration:underline;font-weight:500}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.84rem;font-weight:600;background:var(--blue-soft);color:var(--navy-2);white-space:nowrap}
+.chip.done{background:var(--green-soft);color:var(--green)}
+.chip.action{background:var(--gold-soft);color:#7a5a17}
+.chip.wait{background:#eeeeee;color:#555}
+.badge{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:6px;background:var(--cream);border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fdfcf8}
+.step .n{font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.step .t{font-weight:600;margin:2px 0 6px}
+.step.done{border-color:#bcdcc8;background:var(--green-soft)}
+.step.now{border-color:var(--gold);background:#fffaf0}
+.people{list-style:none;margin:0;padding:0}
+.people li{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.people li:first-child{border-top:none}
+.people .who{flex:1;min-width:200px}
+.people .who b{font-weight:600}
+.notice{border-radius:10px;padding:12px 14px;background:var(--blue-soft);margin:0 0 16px}
+.notice.warn{background:var(--gold-soft)}
+.notice.ok{background:var(--green-soft)}
+.notice.err{background:var(--red-soft);color:var(--red)}
+/* forms */
+.section{margin:0 0 18px}
+.section>h2{margin:0 0 4px}
+.section>.intro{color:var(--muted);margin:0 0 12px}
+.field{margin:0 0 18px}
+.field>label,.field>.label{display:block;font-weight:600;margin:0 0 6px}
+.field .help{font-size:.92rem;color:var(--muted);margin:-2px 0 8px}
+.req{color:var(--gold);margin-left:2px}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;color:var(--ink);border:1px solid #cfc7b3;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+textarea.short{min-height:48px}
+textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.goal .num{width:26px;flex:none;font-weight:700;color:var(--gold);padding-top:10px;text-align:right}
+.cat{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 16px;background:#fff}
+.cat h3{margin:0 0 4px}
+.cat .goaltext{color:var(--muted);margin:0 0 8px}
+.cat details{margin:0 0 12px;font-size:.95rem}
+.cat summary{cursor:pointer;color:var(--navy-2);font-weight:600}
+.cat ul{margin:6px 0 0 0;padding-left:20px;color:var(--muted)}
+.rating{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.rating button{flex:1 1 0;min-width:52px;border:1px solid #cfc7b3;background:#fff;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.15;color:var(--ink)}
+.rating button .v{font-size:1.15rem;font-weight:700}
+.rating button .l{font-size:.72rem;color:var(--muted);text-align:center}
+.rating button[aria-checked=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.rating button[aria-checked=true] .l{color:#d9cfb5}
+.rating button.na{flex:0 0 64px}
+.scale{font-size:.88rem;color:var(--muted);margin:0 0 14px}
+.scale b{color:var(--ink)}
+.invalid{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.answer{white-space:pre-wrap;background:#fdfcf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.answer.empty{color:#999;font-style:italic}
+.ratingView{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.ratingView .dot{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center}
+.sig{border-top:2px solid var(--navy);padding-top:6px;font-family:Lora,Georgia,serif;font-size:1.15rem}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(31,42,68,.08);z-index:5}
+.savebar .inner{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.savebar .btn{white-space:nowrap}
+.savestate{font-size:.92rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin:0 0 18px}
+.panel>summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary::before{content:"\25B8";color:var(--gold);transition:transform .15s}
+.panel[open]>summary::before{transform:rotate(90deg)}
+.panel>.body{padding:0 16px 16px}
+table.admin{width:100%;border-collapse:collapse;font-size:.95rem}
+table.admin th,table.admin td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
+table.admin th{font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-top:none}
+.tablewrap{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.stat{background:#fdfcf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:1.5rem;font-weight:700;font-family:Lora,Georgia,serif}
+.stat .l{font-size:.82rem;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(20,26,40,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .box{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal .box p{margin:10px 0 18px}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;z-index:30;box-shadow:var(--shadow);font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 0;color:var(--muted)}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.pagehead{margin:0 0 18px}
+.pagehead .kicker{font-size:.82rem;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);font-weight:700}
+.printonly{display:none}
+@media (max-width:640px){
+  html,body{font-size:16px}
+  h1{font-size:1.45rem}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .card{padding:16px}
+  .rating button{min-width:44px}
+  .rating button .l{display:none}
+  .hide-sm{display:none}
+}
+@media print{
+  html,body{background:#fff;font-size:12pt}
+  .topbar,.savebar,.noprint,.btn{display:none!important}
+  .printonly{display:block}
+  main{padding:0;max-width:none}
+  .card,.cat,.panel{box-shadow:none;break-inside:avoid-page}
+  .panel>summary::before{display:none}
+  details.panel>.body{display:block}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brand"><span class="church">Bluff Park United Methodist Church</span><span class="sub" id="subtitle">Year-End Reviews</span></div>
+    <a class="home noprint" href="#/home" id="homeLink" hidden>My reviews</a>
+  </div>
+</header>
+<main id="app"><div class="loading"><div class="spin"></div>Loading your reviews&hellip;</div></main>
+
+<script>
+/* =====================================================================
+ * REVIEW CONTENT
+ * Edit wording here. Keep each "id" the same once people start filling
+ * out reviews, or their saved answers will not line up.
+ * ===================================================================== */
+
+const FT_SCALE = [
+  {v:1, l:'Unacceptable', d:'Unacceptable performance'},
+  {v:2, l:'Needs work', d:'Needs improvement or below average compared to peers'},
+  {v:3, l:'Average', d:'Average compared to peers'},
+  {v:4, l:'Exceeds', d:'Exceeds expectations of the role'},
+  {v:5, l:'Top 10%', d:'In the top 10% compared to peers'},
+];
+const PT_SCALE = [
+  {v:1, l:'Unacceptable', d:'Unacceptable performance'},
+  {v:2, l:'Needs work', d:'Needs improvement to meet what the role asks'},
+  {v:3, l:'Meets', d:'Meets what the role asks'},
+  {v:4, l:'Exceeds', d:'Exceeds what the role asks'},
+  {v:5, l:'Outstanding', d:'Outstanding; a model for others'},
+];
+
+const FT_AREAS = [
+  {id:'knowledge', title:'Knowledge',
+   goal:'Demonstrates a clear understanding of job responsibilities, church policies, and ministry objectives.',
+   questions:['Do they have a deep knowledge of their role and its requirements?','Are they up to date with the theological and operational knowledge their position at BPUMC requires?','Have they pursued ongoing learning or training opportunities?']},
+  {id:'quality_of_work', title:'Quality of Work',
+   goal:'Completes work accurately, efficiently, and in alignment with the church’s mission and values.',
+   questions:['Is the work high quality and reflective of the church’s standards?','Are deadlines consistently met?','How do they contribute to the overall mission of Bluff Park UMC?']},
+  {id:'problem_solving', title:'Problem-Solving',
+   goal:'Uses critical thinking and creativity to address challenges in ministry and administration.',
+   questions:['How effectively do they identify and resolve issues?','Are their solutions creative and mission-aligned?','Do they anticipate problems and head them off?']},
+  {id:'professionalism', title:'Professionalism',
+   goal:'Consistently models respect, integrity, and dedication in all interactions.',
+   questions:['Do they uphold the ethical and professional standards of Bluff Park UMC?','Are they dependable and trustworthy?','Do they keep appropriate boundaries and represent the church well to the public?']},
+  {id:'communication', title:'Communication',
+   goal:'Communicates clearly, with empathy, and effectively with congregants, staff, and the community.',
+   questions:['How well do they listen and pass along information?','Can they help work through conflict and build understanding?','Is their communication inclusive and mission-focused?']},
+  {id:'teamwork', title:'Teamwork',
+   goal:'Collaborates effectively with colleagues, volunteers, and ministry teams.',
+   questions:['Do they work well with others toward shared goals?','Are they a positive influence on the team?','Do they support and mentor others in their roles?']},
+  {id:'safety', title:'Safety',
+   goal:'Ensures a safe environment for all church activities, including physical spaces and ministry practices.',
+   questions:['Do they follow church safety policies, including Safe Sanctuaries?','Are they watchful about keeping congregants safe, especially children and vulnerable adults?','Do they put sensible preventive measures in place?']},
+  {id:'mission_alignment', title:'Mission Alignment',
+   goal:'Lives out and promotes the mission and vision of Bluff Park UMC.',
+   questions:['Do they embody the church’s mission in their work?','How do they contribute to the spiritual, emotional, and operational health of the congregation?','Are their decisions and actions driven by our mission?']},
+];
+
+const PT_CORE = [
+  {id:'quality_of_work', title:'Quality of Work',
+   goal:'Does their work with care and excellence, in a way that reflects the church’s mission.',
+   questions:['Is the work done well and done on time?','Does it reflect the standard our worship and ministry deserve?']},
+  {id:'dependability', title:'Dependability & Professionalism',
+   goal:'Is present, prepared, and on time; follows through; represents the church well.',
+   questions:['Can the team count on them week to week?','Do they let the right people know ahead of time about absences or conflicts?']},
+  {id:'teamwork_communication', title:'Teamwork & Communication',
+   goal:'Communicates clearly and works well with staff, volunteers, and congregants.',
+   questions:['Do they respond to messages in a reasonable time?','Are they a positive presence on the team?']},
+  {id:'safety', title:'Safety & Policy',
+   goal:'Follows Safe Sanctuaries and church safety policies, and cares for our spaces and equipment.',
+   questions:['Are they current on required training?','Do they leave spaces and equipment in good shape?']},
+  {id:'mission_alignment', title:'Mission Alignment',
+   goal:'Lives out and promotes the mission and vision of Bluff Park UMC.',
+   questions:['Does their work help people grow as disciples of Jesus Christ?']},
+];
+
+const PT_GROUPS = {
+  pastoral: {
+    label:'Pastoral Staff',
+    selfQuestion:'Looking back on your care ministry this year, which moments or relationships stand out to you? Where do you see people in our congregation who may be slipping through the cracks?',
+    areas:[
+      {id:'pastoral_presence', title:'Pastoral Presence',
+       goal:'Offers faithful, timely care through visits, calls, and presence in times of illness, grief, and crisis.',
+       questions:['Are hospital, homebound, and crisis visits made promptly?','Do the people in their care feel known and supported?']},
+      {id:'care_coordination', title:'Care Coordination & Follow-Up',
+       goal:'Keeps care organized so no one is forgotten, and keeps the pastors informed.',
+       questions:['Is follow-up consistent after a first contact?','Are care needs and updates shared with the right staff?']},
+      {id:'equipping_care', title:'Equipping Others for Care', na:true,
+       goal:'Recruits, trains, and supports laity who share in care ministry (care teams, meals, cards, visits).',
+       questions:['Is lay care ministry growing?','Do volunteers feel prepared and supported?']},
+      {id:'boundaries', title:'Confidentiality & Boundaries',
+       goal:'Holds sensitive information with care and keeps healthy pastoral boundaries.',
+       questions:['Is confidential information handled appropriately?','Are boundaries healthy for both the people served and themselves?']},
+    ]},
+  music: {
+    label:'Music',
+    selfQuestion:'What moment in worship this year are you most grateful for? What would help our music and worship ministry grow next year?',
+    areas:[
+      {id:'musical_preparation', title:'Preparation & Musicianship',
+       goal:'Comes to rehearsals and services prepared, with music that is well chosen and well practiced.',
+       questions:['Is music ready ahead of time?','Is the quality of musicianship consistent week to week?']},
+      {id:'worship_leadership', title:'Leading Congregational Worship',
+       goal:'Helps the congregation worship by supporting singing and the flow of the service, with attention to the Christian year.',
+       questions:['Does their leadership invite the congregation to take part?','Are transitions and service flow handled well?']},
+      {id:'planning_collaboration', title:'Planning & Collaboration',
+       goal:'Works well with pastors and other worship leaders and meets planning deadlines.',
+       questions:['Are music selections and needs communicated on time?','Do they work well with the pastors, other musicians, and the tech team?']},
+      {id:'developing_musicians', title:'Developing Musicians & Volunteers', na:true,
+       goal:'Encourages, recruits, and grows choir members, instrumentalists, and volunteer musicians.',
+       questions:['Are volunteer musicians growing in number or skill?','Do volunteers feel valued?']},
+    ]},
+  tech: {
+    label:'Tech',
+    selfQuestion:'What part of our worship tech works best right now, and what causes the most trouble or stress on Sunday mornings? What would make it better?',
+    areas:[
+      {id:'readiness', title:'Readiness & Setup',
+       goal:'Arrives on time with equipment set up, tested, and ready before worship begins.',
+       questions:['Are sound checks, slides, and the stream ready before the service starts?','Are they prepared for the order of worship?']},
+      {id:'live_service', title:'Running Worship Well',
+       goal:'Delivers clean sound, slides, and cues so the technology supports worship without distracting from it.',
+       questions:['Is the mix, cue timing, and stream quality consistent?','Do they stay attentive and calm when something goes wrong?']},
+      {id:'equipment_care', title:'Equipment Care & Documentation',
+       goal:'Takes care of equipment, reports problems early, and keeps settings and processes written down.',
+       questions:['Are problems reported before they become emergencies?','Could someone else step in using what they have documented?']},
+      {id:'tech_communication', title:'Communication & Training', na:true,
+       goal:'Communicates with worship leaders and helps train or support volunteers on the tech team.',
+       questions:['Do worship leaders know what to expect from the booth?','Are they helping others learn the system?']},
+    ]},
+  youth_music: {
+    label:'Youth & Music',
+    selfQuestion:'How have you seen students grow through worship and youth choir this year? What would help youth worship next year?',
+    areas:[
+      {id:'youth_worship', title:'Leading Youth Worship',
+       goal:'Leads worship that helps students engage and encounter God.',
+       questions:['Are students participating, not only watching?','Is the music well prepared and age appropriate?']},
+      {id:'youth_choir', title:'Youth Choir Preparation',
+       goal:'Prepares the youth choir well for rehearsals, performances, and services.',
+       questions:['Are rehearsals organized and productive?','Is the choir ready when it leads?']},
+      {id:'student_relationships', title:'Relationships with Students',
+       goal:'Builds healthy, appropriate relationships with students and follows Safe Sanctuaries.',
+       questions:['Do students feel known and welcomed?','Are Safe Sanctuaries practices followed every time?']},
+      {id:'student_ministry_partnership', title:'Partnership with Student Ministries',
+       goal:'Works closely with the student ministry team on calendar, planning, and communication.',
+       questions:['Is youth music planned together with the rest of student ministry?','Is communication with the Director of Student Ministries timely?']},
+    ]},
+};
+
+const FT_COMMENTS = [
+  {id:'excellence', label:'Examples of excellence'},
+  {id:'growth', label:'Opportunities for growth'},
+];
+const PT_COMMENTS = [
+  {id:'comment', label:'Comments', help:'A specific example or two is the most helpful thing you can write.'},
+];
+
+function selfForm(p, cfg){
+  const next = cfg.year + 1;
+  if (p.type === 'Part-Time'){
+    const g = PT_GROUPS[p.group] || PT_GROUPS.music;
+    return {title:'Self-Review', sections:[
+      {title:'Your Year', intro:'Take a few minutes to reflect honestly on your year. Your supervisor will read this before writing your review.', fields:[
+        {id:'proud', type:'long', required:true, label:'What are you most proud of in your work at BPUMC this past year? Why?'},
+        {id:'role_reflection', type:'long', required:true, label:g.selfQuestion},
+        {id:'growth', type:'long', required:true, label:'Where would you like to grow over the next year?',
+         help:'Your supervisor will review you in these areas: ' + PT_CORE.map(a=>a.title).concat(g.areas.map(a=>a.title)).join(', ') + '.'},
+        {id:'needs', type:'long', label:'Is there anything you need to do your job more effectively next year?'},
+        {id:'anything_else', type:'long', label:'Is there anything else you would like Ross, Quinten, or the SPRC to know?'},
+      ]},
+      {title:'Looking Ahead to ' + next, intro:'Please set 3 goals for ' + next + '. Good goals are specific and something you can look back on next December and say whether you met it.', fields:[
+        {id:'next_goals', type:'goals', count:3, required:true, label:'Your goals for ' + next},
+      ]},
+    ]};
+  }
+  return {title:'Self-Review', sections:[
+    {title:'Looking Back on ' + cfg.year, intro:'Take some time with these questions. Your supervisor will read your self-review before writing your review.', fields:[
+      {id:'prev_goals', type:'goals', count:5, label:'Your goals from ' + cfg.year + ' (if you set them)', help:'List each goal and a word on how it went. Leave blank if you did not set goals last year.'},
+      {id:'proud', type:'long', required:true, label:'What is the thing you are most proud of regarding your work here at BPUMC over the past year? Why?'},
+      {id:'reflection', type:'long', required:true, label:'What is your reflection on your ministry area? What is going well, and what areas can be improved upon in the next year?'},
+      {id:'growth', type:'long', required:true, label:'What area do you believe you need to grow in professionally over the next year?',
+       help:'Your supervisor will review you in these areas: ' + FT_AREAS.map(a=>a.title).join(', ') + '.'},
+      {id:'needs', type:'long', label:'Is there anything you need to do your job more effectively next year?'},
+      {id:'anything_else', type:'long', label:'Is there anything else you would like Ross, Quinten, or the SPRC to know about?'},
+    ]},
+    {title:'Looking Ahead to ' + next, intro:'Please set 5 SMART goals for ' + next + '. SMART goals are Specific, Measurable, Achievable, Relevant, and Time-bound. They help us grow as a team and work toward our mission of making disciples of Jesus Christ for the transformation of the world.', fields:[
+      {id:'next_goals', type:'goals', count:5, required:true, label:'Your SMART goals for ' + next},
+    ]},
+  ]};
+}
+
+function supForm(p, cfg){
+  const first = p.firstName;
+  const closing = {title:'Wrapping Up', fields:[
+    {id:'overall_comments', type:'long', required:true, label:'Overall comments', help:'A few sentences ' + first + ' will remember: what you are thankful for and where you hope to see them grow.'},
+    {id:'meeting_date', type:'date', label:'Date you met (or will meet) with ' + first + ' to go over this review'},
+    {id:'reviewer_signature', type:'signature', required:true, label:'Your signature',
+     help:'Type your full name. This confirms the review is finished and ready to share with ' + first + '. Once you submit, ' + first + ' will be able to read it.'},
+  ]};
+  if (p.type === 'Part-Time'){
+    const g = PT_GROUPS[p.group] || PT_GROUPS.music;
+    return {title:'Supervisor Review', scale:PT_SCALE, sections:[
+      {title:'Goals', fields:[
+        {type:'selfGoals'},
+        {id:'goals_feedback', type:'long', label:'Thoughts on ' + first + '’s goals for ' + (cfg.year+1), help:'Do you agree with them? Would you add or adjust anything?'},
+      ]},
+      {title:'Core Areas', intro:'Rate ' + first + ' in each area based on what this role asks of them.', scale:true, fields:
+        PT_CORE.map(a=>Object.assign({type:'area', comments:PT_COMMENTS}, a))},
+      {title:g.label + ' Areas', intro:'These are specific to ' + first + '’s role. Choose N/A if an area is not part of their job.', fields:
+        g.areas.map(a=>Object.assign({type:'area', comments:PT_COMMENTS}, a))},
+      {title:'Looking Forward', fields:[
+        {id:'keep_doing', type:'long', required:true, label:'One thing ' + first + ' should keep doing'},
+        {id:'start_doing', type:'long', required:true, label:'One thing ' + first + ' could start doing or grow in next year'},
+      ]},
+      closing,
+    ]};
+  }
+  return {title:'Supervisor Review', scale:FT_SCALE, sections:[
+    {title:'Goals', fields:[
+      {type:'selfGoals'},
+      {id:'goals_feedback', type:'long', label:'How did ' + first + ' do on their ' + cfg.year + ' goals? Do you agree with their goals for ' + (cfg.year+1) + '?', help:'Note any goals you would add or adjust.'},
+    ]},
+    {title:'Performance Review Areas', intro:'Rate ' + first + ' in each area. Use the questions as prompts; you do not need to answer each one.', scale:true, fields:
+      FT_AREAS.map(a=>Object.assign({type:'area', comments:FT_COMMENTS}, a))},
+    {title:'Additional Areas', fields:[
+      {id:'innovation', type:'long', label:'Innovation', help:'Has ' + first + ' introduced any new initiatives or improvements this year?'},
+      {id:'volunteer_engagement', type:'long', label:'Volunteer Engagement', help:'How effectively do they recruit, train, and support volunteers?'},
+    ]},
+    closing,
+  ]};
+}
+
+function ackForm(p, cfg){
+  return {title:'Your Signature', sections:[{title:'Sign Your Review', fields:[
+    {id:'employee_comments', type:'long', label:'Your comments (optional)', help:'Add anything you would like on record about this review.'},
+    {id:'employee_signature', type:'signature', required:true, label:'Your signature',
+     help:'Type your full name to confirm you have read this review and talked it over with your supervisor. Signing does not mean you agree with everything in it.'},
+  ]}]};
+}
+
+/* =====================================================================
+ * APP
+ * ===================================================================== */
+
+const S = { token:null, data:null, admin:null, dirty:false, saving:false, pending:null, timer:null, lastSaved:null, page:null };
+const app = document.getElementById('app');
+
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'html') el.innerHTML = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(Infinity)){
+    if (k === null || k === undefined || k === false) continue;
+    el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  }
+  return el;
+}
+
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){ return null; } }
+
+function toast(msg){
+  const t = h('div', {class:'toast', role:'status'}, msg);
+  document.body.append(t);
+  setTimeout(()=>t.remove(), 3200);
+}
+
+function confirmBox(title, body, okText){
+  return new Promise(resolve=>{
+    const close = v => { m.remove(); resolve(v); };
+    const m = h('div', {class:'modal', role:'dialog', 'aria-modal':'true'},
+      h('div', {class:'box'}, h('h2', null, title), h('p', null, body),
+        h('div', {class:'row'}, h('span', {class:'spacer'}),
+          h('button', {class:'btn secondary', onclick:()=>close(false)}, 'Go back'),
+          h('button', {class:'btn gold', onclick:()=>close(true)}, okText || 'Submit'))));
+    document.body.append(m);
+  });
+}
+
+async function api(action, payload){
+  if (!API_URL || API_URL.indexOf('PASTE_') === 0) throw new Error('This site is not connected yet. (Setup guide, step 3.)');
+  const res = await fetch(API_URL, {method:'POST', body: JSON.stringify(Object.assign({action, token:S.token}, payload||{}))});
+  if (!res.ok) throw new Error('The server did not respond. Please try again in a moment.');
+  const out = await res.json();
+  if (!out.ok){ const e = new Error(out.error || 'Something went wrong.'); e.code = out.code; throw e; }
+  return out;
+}
+
+function fmtDate(iso){
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  return d.toLocaleDateString(undefined, {month:'long', day:'numeric', year:'numeric'});
+}
+function fmtTime(d){ return d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}); }
+function dateOnly(v){ if (!v) return ''; const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return String(v); return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString(undefined, {month:'long', day:'numeric', year:'numeric'}); }
+
+/* ---------- form rendering ---------- */
+
+function scaleNote(scale){
+  return h('p', {class:'scale'}, 'Scale: ', scale.map((s,i)=>[h('b', null, s.v), ' ', s.d, i < scale.length-1 ? ' · ' : '']));
+}
+
+function autoGrow(t){ t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 48) + 'px'; }
+
+function renderForm(form, data, opt){
+  // opt: {readonly, onChange, selfData}
+  const ro = !!opt.readonly;
+  const set = (k, v) => { data[k] = v; opt.onChange && opt.onChange(); };
+  const wrap = h('div', {class:'form'});
+  for (const sec of form.sections){
+    const s = h('section', {class:'section card'}, h('h2', null, sec.title));
+    if (sec.intro && !ro) s.append(h('p', {class:'intro'}, sec.intro));
+    if (sec.scale && form.scale) s.append(scaleNote(form.scale));
+    for (const f of sec.fields) s.append(renderField(f, data, set, ro, form, opt));
+    wrap.append(s);
+  }
+  return wrap;
+}
+
+function reqMark(f){ return f.required ? h('span', {class:'req', title:'Required'}, '*') : null; }
+
+function answerBox(v){
+  const empty = v === undefined || v === null || String(v).trim() === '';
+  return h('div', {class:'answer' + (empty ? ' empty' : '')}, empty ? 'No answer' : String(v));
+}
+
+function renderField(f, data, set, ro, form, opt){
+  if (f.type === 'selfGoals'){
+    const sd = opt.selfData || {};
+    const prev = (sd.prev_goals || []).filter(x=>x && x.trim());
+    const next = (sd.next_goals || []).filter(x=>x && x.trim());
+    const box = h('div', {class:'field'});
+    if (!opt.selfData){ box.append(h('div', {class:'notice warn small'}, 'Their goals will show here once the self-review is submitted.')); return box; }
+    if (prev.length) box.append(h('div', {class:'label'}, 'Goals they listed from last year'), h('ol', null, prev.map(g=>h('li', null, g))));
+    box.append(h('div', {class:'label'}, 'Goals they set for next year'), next.length ? h('ol', null, next.map(g=>h('li', null, g))) : h('p', {class:'muted'}, 'None listed.'));
+    return box;
+  }
+  if (f.type === 'area') return renderArea(f, data, set, ro, form);
+
+  const el = h('div', {class:'field', 'data-field':f.id});
+  el.append(h('label', {for:'f_'+f.id}, f.label, reqMark(f)));
+  if (f.help) el.append(h('div', {class:'help'}, f.help));
+
+  if (f.type === 'goals'){
+    const arr = Array.isArray(data[f.id]) ? data[f.id].slice() : [];
+    if (ro){
+      const list = arr.filter(x=>x && x.trim());
+      el.append(list.length ? h('ol', null, list.map(g=>h('li', null, g))) : answerBox(''));
+      return el;
+    }
+    for (let i=0;i<f.count;i++){
+      const t = h('textarea', {class:'short', rows:'1', id: i===0 ? 'f_'+f.id : null, 'aria-label': f.label + ' ' + (i+1)});
+      t.value = arr[i] || '';
+      t.addEventListener('input', ()=>{ arr[i] = t.value; set(f.id, arr.slice(0, f.count)); autoGrow(t); });
+      requestAnimationFrame(()=>autoGrow(t));
+      el.append(h('div', {class:'goal'}, h('span', {class:'num'}, (i+1) + '.'), t));
+    }
+    return el;
+  }
+  if (f.type === 'signature'){
+    if (ro){ el.append(data[f.id] ? h('div', {class:'sig'}, data[f.id]) : answerBox('')); return el; }
+    const i = h('input', {type:'text', id:'f_'+f.id, autocomplete:'name', placeholder:'Type your full name'});
+    i.value = data[f.id] || '';
+    i.addEventListener('input', ()=>set(f.id, i.value));
+    el.append(i);
+    return el;
+  }
+  if (f.type === 'date'){
+    if (ro){ el.append(answerBox(dateOnly(data[f.id]))); return el; }
+    const i = h('input', {type:'date', id:'f_'+f.id});
+    i.value = data[f.id] || '';
+    i.addEventListener('input', ()=>set(f.id, i.value));
+    el.append(i);
+    return el;
+  }
+  // long text
+  if (ro){ el.append(answerBox(data[f.id])); return el; }
+  const t = h('textarea', {id:'f_'+f.id, rows:'4'});
+  t.value = data[f.id] || '';
+  t.addEventListener('input', ()=>{ set(f.id, t.value); autoGrow(t); });
+  requestAnimationFrame(()=>autoGrow(t));
+  el.append(t);
+  return el;
+}
+
+function renderArea(a, data, set, ro, form){
+  const key = a.id + '_rating';
+  const scale = form.scale || FT_SCALE;
+  const el = h('div', {class:'cat', 'data-field':key});
+  el.append(h('h3', null, a.title, h('span', {class:'req', title:'Rating required'}, ro ? '' : '*')));
+  el.append(h('p', {class:'goaltext'}, a.goal));
+  if (ro){
+    const v = data[key];
+    const s = scale.find(x=>String(x.v) === String(v));
+    el.append(h('div', {class:'field'}, v === 'NA' ? h('span', {class:'chip wait'}, 'Not applicable')
+      : s ? h('span', {class:'ratingView'}, h('span', {class:'dot'}, s.v), s.d) : answerBox('')));
+    for (const c of a.comments){
+      el.append(h('div', {class:'field'}, h('div', {class:'label'}, c.label), answerBox(data[a.id + '_' + c.id])));
+    }
+    return el;
+  }
+  if (a.questions && a.questions.length){
+    el.append(h('details', null, h('summary', null, 'Questions to consider'), h('ul', null, a.questions.map(q=>h('li', null, q)))));
+  }
+  const group = h('div', {class:'rating', role:'radiogroup', 'aria-label':a.title + ' rating'});
+  const opts = scale.map(s=>({v:String(s.v), top:String(s.v), l:s.l, d:s.d}));
+  if (a.na) opts.push({v:'NA', top:'N/A', l:'Not part of role', d:'Not applicable', na:true});
+  const btns = opts.map(o=>{
+    const b = h('button', {type:'button', role:'radio', class:o.na ? 'na' : null, title:o.d, 'aria-checked': String(data[key]) === o.v ? 'true' : 'false'},
+      h('span', {class:'v'}, o.top), h('span', {class:'l'}, o.l));
+    b.addEventListener('click', ()=>{ btns.forEach(x=>x.setAttribute('aria-checked','false')); b.setAttribute('aria-checked','true'); el.classList.remove('invalid'); set(key, o.v); desc.textContent = o.d; });
+    return b;
+  });
+  group.append(...btns);
+  const cur = opts.find(o=>String(data[key]) === o.v);
+  const desc = h('div', {class:'small muted', style:'min-height:1.3em;margin-bottom:10px'}, cur ? cur.d : '');
+  el.append(group, desc);
+  for (const c of a.comments){
+    const id = a.id + '_' + c.id;
+    const t = h('textarea', {id:'f_'+id, rows:'3'});
+    t.value = data[id] || '';
+    t.addEventListener('input', ()=>{ set(id, t.value); autoGrow(t); });
+    requestAnimationFrame(()=>autoGrow(t));
+    el.append(h('div', {class:'field'}, h('label', {for:'f_'+id}, c.label), c.help ? h('div', {class:'help'}, c.help) : null, t));
+  }
+  return el;
+}
+
+function missingFields(form, data){
+  const miss = [];
+  for (const sec of form.sections) for (const f of sec.fields){
+    if (f.type === 'area'){ if (!data[f.id + '_rating']) miss.push(f.id + '_rating'); continue; }
+    if (!f.required) continue;
+    const v = data[f.id];
+    if (f.type === 'goals'){ const n = (Array.isArray(v) ? v : []).filter(x=>x && x.trim()).length; if (n < f.count) miss.push(f.id); }
+    else if (!v || !String(v).trim()) miss.push(f.id);
+  }
+  return miss;
+}
+
+function showMissing(miss){
+  document.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));
+  miss.forEach(id=>{ const el = document.querySelector('[data-field="' + id + '"]'); if (el) el.classList.add('invalid'); });
+  const first = document.querySelector('.invalid');
+  if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ---------- saving ---------- */
+
+function saveBar(onSubmit, submitText){
+  const state = h('span', {class:'savestate', id:'savestate'}, 'Your answers save automatically.');
+  return h('div', {class:'savebar noprint'}, h('div', {class:'inner'}, state, h('span', {class:'spacer'}),
+    h('button', {class:'btn gold', id:'submitBtn', onclick:onSubmit}, submitText || 'Submit')));
+}
+
+function setSaveState(text){ const el = document.getElementById('savestate'); if (el) el.textContent = text; }
+
+function startEditing(saver){
+  // saver(submit) -> Promise
+  S.page = {saver};
+  S.dirty = false;
+  return () => {
+    S.dirty = true;
+    setSaveState('Saving soon…');
+    clearTimeout(S.timer);
+    S.timer = setTimeout(flush, 1800);
+  };
+}
+
+async function flush(){
+  clearTimeout(S.timer);
+  if (!S.page || !S.dirty) return;
+  if (S.saving){ S.pending = true; return; }
+  S.saving = true; S.dirty = false;
+  setSaveState('Saving…');
+  try {
+    await S.page.saver(false);
+    S.lastSaved = new Date();
+    setSaveState('Draft saved at ' + fmtTime(S.lastSaved));
+  } catch(e){
+    S.dirty = true;
+    setSaveState('Could not save: ' + e.message + ' Trying again…');
+    S.timer = setTimeout(flush, 6000);
+  } finally {
+    S.saving = false;
+    if (S.pending){ S.pending = false; if (S.dirty) flush(); }
+  }
+}
+
+async function submitForm(form, data, saver, confirmTitle, confirmText, doneMsg){
+  const miss = missingFields(form, data);
+  if (miss.length){ showMissing(miss); toast('Please finish the highlighted ' + (miss.length === 1 ? 'item' : miss.length + ' items') + ' first.'); return; }
+  if (!(await confirmBox(confirmTitle, confirmText))) return;
+  clearTimeout(S.timer);
+  while (S.saving) await new Promise(r=>setTimeout(r, 150));
+  const btn = document.getElementById('submitBtn'); if (btn) btn.disabled = true;
+  setSaveState('Submitting…');
+  try {
+    const out = await saver(true);
+    S.dirty = false; S.page = null;
+    if (out && out.me) S.data = out;
+    toast(doneMsg);
+    location.hash = '#/home';
+  } catch(e){
+    if (btn) btn.disabled = false;
+    setSaveState('Not submitted.');
+    alertBox(e.message);
+  }
+}
+
+function alertBox(msg){
+  const m = h('div', {class:'modal', role:'alertdialog'}, h('div', {class:'box'}, h('h2', null, 'Just a moment'), h('p', null, msg),
+    h('div', {class:'row'}, h('span', {class:'spacer'}), h('button', {class:'btn', onclick:()=>m.remove()}, 'OK'))));
+  document.body.append(m);
+}
+
+window.addEventListener('beforeunload', e=>{ if (S.dirty || S.saving){ flush(); e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- status helpers ---------- */
+
+function stageFor(r){
+  if (r.ackAt) return {text:'Complete', cls:'done'};
+  if (r.supStatus === 'submitted') return {text:'Waiting for signature', cls:'wait'};
+  if (r.selfStatus === 'submitted') return {text: r.supStatus === 'draft' ? 'Your review in progress' : 'Ready for your review', cls:'action'};
+  if (r.supStatus === 'draft') return {text:'Draft saved; waiting on self-review', cls:'wait'};
+  return {text: r.selfStatus === 'draft' ? 'Self-review in progress' : 'Waiting on self-review', cls:'wait'};
+}
+
+function statusWord(v){ return v === 'submitted' ? 'Submitted' : v === 'draft' ? 'In progress' : 'Not started'; }
+
+/* ---------- pages ---------- */
+
+function pageHead(kicker, title, lead){
+  return h('div', {class:'pagehead'}, kicker ? h('div', {class:'kicker'}, kicker) : null, h('h1', null, title), lead ? h('p', {class:'lead'}, lead) : null);
+}
+
+function renderHome(){
+  const d = S.data, me = d.me, cfg = d.config;
+  const out = [pageHead(cfg.year + ' Year-End Reviews', 'Hi ' + me.firstName + '.',
+    'Everything waiting for you is below. Reviews are due ' + cfg.dueDate + '. You can save and come back as often as you like.')];
+
+  if (d.mine){
+    const r = d.mine;
+    const supName = me.supervisorName ? me.supervisorName.split(' ')[0] : 'your supervisor';
+    const s1 = r.selfStatus === 'submitted' ? 'done' : 'now';
+    const s2 = r.supStatus === 'submitted' ? 'done' : '';
+    const s3 = r.ackAt ? 'done' : (r.supStatus === 'submitted' ? 'now' : '');
+    let action;
+    if (r.selfStatus !== 'submitted') action = h('a', {class:'btn gold', href:'#/self'}, r.selfStatus === 'draft' ? 'Continue my self-review' : 'Start my self-review');
+    else if (r.supStatus === 'submitted' && !r.ackAt) action = h('a', {class:'btn gold', href:'#/my-review'}, 'Read and sign my review');
+    else if (r.ackAt) action = h('a', {class:'btn', href:'#/my-review'}, 'View my completed review');
+    else action = h('a', {class:'btn secondary', href:'#/self'}, 'View my self-review');
+    out.push(h('div', {class:'card'},
+      h('h2', null, 'Your review'),
+      h('div', {class:'steps'},
+        h('div', {class:'step ' + s1}, h('div', {class:'n'}, 'Step 1'), h('div', {class:'t'}, 'Your self-review'), h('span', {class:'chip ' + (s1==='done'?'done':'action')}, statusWord(r.selfStatus))),
+        h('div', {class:'step ' + s2}, h('div', {class:'n'}, 'Step 2'), h('div', {class:'t'}, supName + '’s review of you'), h('span', {class:'chip ' + (s2?'done':'wait')}, s2 ? 'Ready to read' : 'Not ready yet')),
+        h('div', {class:'step ' + s3}, h('div', {class:'n'}, 'Step 3'), h('div', {class:'t'}, 'Meet and sign'), h('span', {class:'chip ' + (r.ackAt?'done':s3?'action':'wait')}, r.ackAt ? 'Signed ' + fmtDate(r.ackAt) : s3 ? 'Ready to sign' : 'Not ready yet'))),
+      h('div', {class:'row'}, action, r.selfStatus === 'submitted' && r.supStatus === 'submitted' ? h('a', {class:'btn secondary', href:'#/self'}, 'View my self-review') : null)));
+  }
+
+  if (d.reports.length){
+    const list = h('ul', {class:'people'});
+    for (const x of d.reports){
+      const st = stageFor(x.review);
+      list.append(h('li', null,
+        h('div', {class:'who'}, h('b', null, x.person.name), x.person.type === 'Part-Time' ? h('span', {class:'badge'}, 'Part-time · ' + x.person.groupLabel) : null,
+          h('div', {class:'small muted'}, x.person.title)),
+        h('span', {class:'chip ' + st.cls}, st.text),
+        h('a', {class:'btn small ' + (st.cls === 'action' ? 'gold' : 'secondary'), href:'#/person/' + encodeURIComponent(x.person.id)}, 'Open')));
+    }
+    out.push(h('div', {class:'card'}, h('h2', null, 'People you review'),
+      h('p', {class:'muted small'}, 'Each person completes a self-review first. Once it is in, you can read it and finish your review. You can start a draft at any time.'), list));
+  }
+
+  if (me.admin){
+    out.push(h('div', {class:'card'}, h('div', {class:'row'}, h('div', null, h('h2', null, 'All staff reviews'), h('div', {class:'muted small'}, 'Track progress and read every completed review.')),
+      h('span', {class:'spacer'}), h('a', {class:'btn', href:'#/admin'}, 'Open dashboard'))));
+  }
+
+  out.push(h('p', {class:'small muted'}, 'Your review is private. Only you, your supervisor, and ' + cfg.adminName + ' can see it. This page is tied to your personal link, so please do not share it.'));
+  app.replaceChildren(...out);
+}
+
+function renderSelf(){
+  const d = S.data, me = d.me, r = d.mine;
+  if (!r){ location.hash = '#/home'; return; }
+  const form = selfForm(me, d.config);
+  const data = Object.assign({}, r.selfData || {});
+  const ro = r.selfStatus === 'submitted';
+  const supFirst = me.supervisorName ? me.supervisorName.split(' ')[0] : 'your supervisor';
+  const head = pageHead(me.type === 'Part-Time' ? 'Part-time · ' + me.groupLabel : 'Full-time', 'Your ' + d.config.year + ' Self-Review',
+    ro ? 'Submitted ' + fmtDate(r.selfSubmitted) + '.' : 'When you submit, ' + supFirst + ' will be able to read it.');
+  if (ro){
+    app.replaceChildren(head, renderForm(form, data, {readonly:true}), h('div', {class:'row noprint'}, h('a', {class:'btn secondary', href:'#/home'}, 'Back'), h('button', {class:'btn secondary', onclick:()=>print()}, 'Print')));
+    return;
+  }
+  const saver = submit => api('saveSelf', {data, submit});
+  const onChange = startEditing(saver);
+  app.replaceChildren(head, renderForm(form, data, {onChange}),
+    saveBar(()=>submitForm(form, data, saver, 'Submit your self-review?', 'Once submitted, ' + supFirst + ' can read it and you will not be able to make changes.', 'Self-review submitted. Thank you!'), 'Submit self-review'));
+}
+
+function renderMyReview(){
+  const d = S.data, me = d.me, r = d.mine;
+  if (!r || r.supStatus !== 'submitted'){ location.hash = '#/home'; return; }
+  const sup = me.supervisorName || 'Your supervisor';
+  const out = [pageHead(d.config.year + ' Year-End Review', 'Your Review from ' + sup.split(' ')[0],
+    'Completed ' + fmtDate(r.supSubmitted) + '. Read it before you meet, then sign below after you talk it over.')];
+  out.push(h('div', {class:'printonly'}, h('p', null, me.name + ' · ' + me.title + ' · Reviewed by ' + sup)));
+  out.push(renderForm(supForm(me, d.config), r.supData || {}, {readonly:true, selfData:r.selfData}));
+  const ack = ackForm(me, d.config);
+  if (r.ackAt){
+    out.push(renderForm(ack, r.ackData || {}, {readonly:true}), h('p', {class:'muted small'}, 'Signed ' + fmtDate(r.ackAt) + '.'),
+      h('div', {class:'row noprint'}, h('a', {class:'btn secondary', href:'#/home'}, 'Back'), h('button', {class:'btn secondary', onclick:()=>print()}, 'Print')));
+    app.replaceChildren(...out);
+    return;
+  }
+  const data = {};
+  const saver = submit => submit ? api('ack', {data}) : Promise.resolve();
+  out.push(renderForm(ack, data, {onChange:()=>{}}));
+  out.push(saveBar(()=>submitForm(ack, data, saver, 'Sign your review?', 'This records that you have read your review and discussed it with ' + sup.split(' ')[0] + '.', 'Review signed. Thank you!'), 'Sign review'));
+  S.page = null;
+  app.replaceChildren(...out);
+  setSaveState('');
+}
+
+function renderPerson(id){
+  const d = S.data;
+  const x = d.reports.find(r=>r.person.id === id);
+  if (!x){ location.hash = '#/home'; return; }
+  const p = x.person, r = x.review;
+  const out = [pageHead(p.type === 'Part-Time' ? 'Part-time · ' + p.groupLabel : 'Full-time', p.name, p.title)];
+
+  const selfPanel = h('details', {class:'panel', open: r.selfStatus === 'submitted' && r.supStatus !== 'submitted'},
+    h('summary', null, p.firstName + '’s self-review', h('span', {class:'spacer'}),
+      h('span', {class:'chip ' + (r.selfStatus === 'submitted' ? 'done' : 'wait')}, r.selfStatus === 'submitted' ? 'Submitted ' + fmtDate(r.selfSubmitted) : statusWord(r.selfStatus))),
+    h('div', {class:'body'}, r.selfData ? renderForm(selfForm(p, d.config), r.selfData, {readonly:true})
+      : h('p', {class:'muted'}, 'You will be able to read this once ' + p.firstName + ' submits it.')));
+  out.push(selfPanel);
+
+  const form = supForm(p, d.config);
+  if (r.supStatus === 'submitted'){
+    out.push(h('h2', {style:'margin:8px 0 12px'}, 'Your review'), h('div', {class:'notice ok'}, 'Submitted ' + fmtDate(r.supSubmitted) + '. ' + (r.ackAt ? p.firstName + ' signed on ' + fmtDate(r.ackAt) + '.' : 'Waiting for ' + p.firstName + ' to sign after you meet.')));
+    out.push(renderForm(form, r.supData || {}, {readonly:true, selfData:r.selfData}));
+    if (r.ackAt) out.push(renderForm(ackForm(p, d.config), r.ackData || {}, {readonly:true}));
+    out.push(h('div', {class:'row noprint'}, h('a', {class:'btn secondary', href:'#/home'}, 'Back'), h('button', {class:'btn secondary', onclick:()=>print()}, 'Print')));
+    app.replaceChildren(...out);
+    return;
+  }
+  const data = Object.assign({}, r.supData || {});
+  const canSubmit = r.selfStatus === 'submitted' || r.mayProceed;
+  out.push(h('h2', {style:'margin:8px 0 12px'}, 'Your review of ' + p.firstName));
+  if (!canSubmit) out.push(h('div', {class:'notice warn'}, p.firstName + ' has not submitted a self-review yet. You can start your draft now; you will be able to submit once the self-review is in.'));
+  const saver = submit => api('saveSup', {employeeId:p.id, data, submit});
+  const onChange = startEditing(saver);
+  out.push(renderForm(form, data, {onChange, selfData:r.selfData}));
+  const bar = saveBar(()=>{
+    if (!canSubmit){ alertBox(p.firstName + ' has not submitted a self-review yet. Your draft is saved.'); return; }
+    submitForm(form, data, saver, 'Submit your review of ' + p.firstName + '?', 'Once submitted, ' + p.firstName + ' will be able to read it, and you will not be able to make changes.', 'Review submitted. Thank you!');
+  }, 'Submit review');
+  out.push(bar);
+  app.replaceChildren(...out);
+}
+
+async function renderAdmin(){
+  app.replaceChildren(h('div', {class:'loading'}, h('div', {class:'spin'}), 'Loading all reviews…'));
+  S.admin = await api('admin');
+  const people = S.admin.people.filter(x=>x.review);
+  const n = people.length;
+  const c = k => people.filter(x=>k(x.review)).length;
+  const stats = h('div', {class:'stats'},
+    [['Self-reviews in', c(r=>r.selfStatus==='submitted')], ['Supervisor reviews in', c(r=>r.supStatus==='submitted')], ['Signed', c(r=>!!r.ackAt)], ['Total staff', n]]
+      .map(([l,k])=>h('div', {class:'stat'}, h('div', {class:'k'}, l === 'Total staff' ? k : k + '/' + n), h('div', {class:'l'}, l))));
+  const tbody = h('tbody');
+  const supName = id => { const s = S.admin.people.find(x=>x.person.id === id); return s ? s.person.name : ''; };
+  for (const x of people){
+    const r = x.review, p = x.person;
+    const chip = (v, word) => h('span', {class:'chip ' + (v==='submitted'||v===true ? 'done' : v==='draft' ? 'action' : 'wait')}, word);
+    tbody.append(h('tr', null,
+      h('td', null, h('b', null, p.name), h('div', {class:'small muted'}, p.type === 'Part-Time' ? 'Part-time · ' + p.groupLabel : p.title)),
+      h('td', {class:'hide-sm'}, supName(p.supervisorId)),
+      h('td', null, chip(r.selfStatus, statusWord(r.selfStatus))),
+      h('td', null, chip(r.supStatus, statusWord(r.supStatus))),
+      h('td', null, chip(!!r.ackAt, r.ackAt ? 'Signed' : 'Not yet')),
+      h('td', null, h('a', {class:'btn small secondary', href:'#/admin/' + encodeURIComponent(p.id)}, 'View'))));
+  }
+  const links = h('details', {class:'panel'}, h('summary', null, 'Personal links (for anyone without email)'),
+    h('div', {class:'body'}, h('p', {class:'small muted'}, 'Each link opens that person’s reviews. Send it only to them, by text or in person.'),
+      h('ul', {class:'people'}, S.admin.people.map(x=>h('li', null, h('div', {class:'who'}, h('b', null, x.person.name), h('div', {class:'small muted'}, x.person.email || 'No email on file')),
+        h('button', {class:'btn small secondary', onclick:()=>copy(x.person.link)}, 'Copy link'))))));
+  app.replaceChildren(
+    pageHead('Executive Pastor', 'All Staff Reviews', 'Every submission is also saved in your private Google Sheet.'),
+    h('div', {class:'card'}, stats),
+    h('div', {class:'card tablewrap'}, h('table', {class:'admin'}, h('thead', null, h('tr', null, ['Name','Supervisor','Self','Supervisor','Signed',''].map((t,i)=>h('th', {class: i===1 ? 'hide-sm' : null}, t)))), tbody)),
+    links,
+    h('div', {class:'row noprint'}, h('a', {class:'btn secondary', href:'#/home'}, 'Back')));
+}
+
+async function copy(text){
+  if (!text){ alertBox('This person does not have a link yet. In the Sheet, run Year-End Reviews > Refresh personal links.'); return; }
+  try { await navigator.clipboard.writeText(text); toast('Link copied'); }
+  catch(e){ prompt('Copy this link:', text); }
+}
+
+async function renderAdminPerson(id){
+  if (!S.admin){ app.replaceChildren(h('div', {class:'loading'}, h('div', {class:'spin'}), 'Loading…')); S.admin = await api('admin'); }
+  const x = S.admin.people.find(z=>z.person.id === id);
+  if (!x || !x.review){ location.hash = '#/admin'; return; }
+  const p = x.person, r = x.review, cfg = S.data.config;
+  const sup = S.admin.people.find(z=>z.person.id === p.supervisorId);
+  const out = [pageHead((p.type === 'Part-Time' ? 'Part-time · ' + p.groupLabel : 'Full-time') + ' · Reviewed by ' + (sup ? sup.person.name : 'N/A'), p.name, p.title)];
+  out.push(h('div', {class:'row noprint', style:'margin-bottom:16px'},
+    h('button', {class:'btn secondary small', onclick:()=>print()}, 'Print or save as PDF'),
+    h('a', {class:'btn secondary small', href:'#/admin'}, 'Back to dashboard')));
+
+  const part = (title, status, when, body) => h('details', {class:'panel', open:true},
+    h('summary', null, title, h('span', {class:'spacer'}), h('span', {class:'chip ' + (status === 'submitted' ? 'done' : status === 'draft' ? 'action' : 'wait')}, status === 'submitted' ? 'Submitted ' + fmtDate(when) : statusWord(status))),
+    h('div', {class:'body'}, body));
+  out.push(part('Self-review', r.selfStatus, r.selfSubmitted, r.selfData ? renderForm(selfForm(p, cfg), r.selfData, {readonly:true}) : h('p', {class:'muted'}, 'Nothing saved yet.')));
+  out.push(part('Supervisor review', r.supStatus, r.supSubmitted, r.supData ? renderForm(supForm(p, cfg), r.supData, {readonly:true, selfData:r.selfData}) : h('p', {class:'muted'}, 'Nothing saved yet.')));
+  out.push(part('Signature', r.ackAt ? 'submitted' : '', r.ackAt, r.ackData ? renderForm(ackForm(p, cfg), r.ackData, {readonly:true}) : h('p', {class:'muted'}, 'Not signed yet.')));
+
+  const act = async (op, title, text) => {
+    if (!(await confirmBox(title, text, 'Yes, do it'))) return;
+    try { S.admin = await api('adminAction', {op, employeeId:p.id}); toast('Done'); renderAdminPerson(id); }
+    catch(e){ alertBox(e.message); }
+  };
+  const tools = h('div', {class:'card noprint'}, h('h2', null, 'Admin tools'), h('p', {class:'small muted'}, 'Use these if someone needs to fix a mistake or a self-review is holding things up.'),
+    h('div', {class:'row'},
+      (r.selfStatus !== 'submitted' && !r.mayProceed) ? h('button', {class:'btn small secondary', onclick:()=>act('allowProceed', 'Let the supervisor submit?', 'The supervisor will be able to submit without waiting for ' + p.firstName + '’s self-review.')}, 'Let supervisor submit without self-review') : null,
+      r.selfStatus === 'submitted' ? h('button', {class:'btn small secondary', onclick:()=>act('reopenSelf', 'Reopen self-review?', p.firstName + ' will be able to edit and resubmit the self-review.')}, 'Reopen self-review') : null,
+      r.supStatus === 'submitted' ? h('button', {class:'btn small secondary', onclick:()=>act('reopenSup', 'Reopen supervisor review?', 'The supervisor will be able to edit and resubmit. Any signature will be cleared.')}, 'Reopen supervisor review') : null,
+      r.ackAt ? h('button', {class:'btn small secondary', onclick:()=>act('reopenAck', 'Clear the signature?', p.firstName + ' will need to sign again.')}, 'Clear signature') : null));
+  out.push(tools);
+  app.replaceChildren(...out);
+}
+
+/* ---------- routing ---------- */
+
+async function route(){
+  while (S.saving) await new Promise(r=>setTimeout(r, 150));
+  await flush();
+  while (S.saving) await new Promise(r=>setTimeout(r, 150));
+  S.page = null; S.dirty = false;
+  document.querySelectorAll('.modal').forEach(m=>m.remove());
+  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+  window.scrollTo(0, 0);
+  try {
+    if (parts[0] === 'home' || parts[0] === '') { await refresh(); renderHome(); }
+    else if (parts[0] === 'self') renderSelf();
+    else if (parts[0] === 'my-review') renderMyReview();
+    else if (parts[0] === 'person') { await refresh(); renderPerson(decodeURIComponent(parts[1] || '')); }
+    else if (parts[0] === 'admin' && parts[1]) await renderAdminPerson(decodeURIComponent(parts[1]));
+    else if (parts[0] === 'admin') await renderAdmin();
+    else location.hash = '#/home';
+  } catch(e){ showError(e); }
+}
+
+let lastRefresh = 0;
+async function refresh(){
+  if (Date.now() - lastRefresh < 1500 && S.data) return;
+  S.data = await api('load');
+  lastRefresh = Date.now();
+}
+
+function showError(e){
+  const auth = e.code === 'AUTH';
+  if (auth) store('bpumc_review_token', null);
+  app.replaceChildren(h('div', {class:'card'}, h('h2', null, auth ? 'Please use your personal link' : 'Something went wrong'),
+    h('p', null, e.message),
+    auth ? h('p', {class:'muted'}, 'Open the most recent email titled “BPUMC Year-End Review” and click the button inside.') : h('button', {class:'btn', onclick:()=>route()}, 'Try again')));
+}
+
+async function start(){
+  const m = location.hash.match(/[#&]t=([A-Za-z0-9]+)/);
+  if (m){
+    S.token = m[1];
+    store('bpumc_review_token', S.token);
+    history.replaceState(null, '', location.pathname + location.search + '#/home');
+  } else {
+    S.token = store('bpumc_review_token');
+  }
+  if (!S.token){
+    app.replaceChildren(h('div', {class:'card'}, h('h2', null, 'Welcome'),
+      h('p', null, 'To open your year-end review, use the personal link that was emailed to you. Look for an email titled “BPUMC Year-End Review.”'),
+      h('p', {class:'muted'}, 'Can’t find it? Contact the church office.')));
+    return;
+  }
+  document.getElementById('homeLink').hidden = false;
+  try {
+    await refresh();
+    document.getElementById('subtitle').textContent = S.data.config.year + ' Year-End Reviews';
+  } catch(e){ showError(e); return; }
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+start();
+</script>
+</body>
+</html>
